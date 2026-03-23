@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Links</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;0,700;1,300;1,500&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#050508;
+  --deep:#0c0c12;
+  --card:#111118;
+  --border:rgba(212,175,55,0.18);
+  --border-bright:rgba(212,175,55,0.55);
+  --gold:#d4af37;
+  --gold2:#f5d060;
+  --gold3:#a07820;
+  --silver:#c0c0c8;
+  --text:#f2f0e8;
+  --muted:rgba(242,240,232,0.42);
+  --glow-gold:rgba(212,175,55,0.22);
+  --glow-bright:rgba(245,208,96,0.45);
+  --panel:#09090f;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  min-height:100vh;
+  background:var(--black);
+  font-family:'Outfit',sans-serif;
+  color:var(--text);
+  overflow-x:hidden;
+  cursor:default;
+}
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before{
+  content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:0.35;
+}
+
+/* ── ANIMATED BG MESH ── */
+.mesh{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
+.mesh-orb{position:absolute;border-radius:50%;filter:blur(100px);}
+.m1{width:500px;height:500px;background:radial-gradient(circle,rgba(212,175,55,0.12),transparent 70%);top:-150px;left:-150px;animation:mo1 18s ease-in-out infinite alternate;}
+.m2{width:400px;height:400px;background:radial-gradient(circle,rgba(160,120,32,0.1),transparent 70%);bottom:-100px;right:-100px;animation:mo2 22s ease-in-out infinite alternate;}
+.m3{width:300px;height:300px;background:radial-gradient(circle,rgba(245,208,96,0.07),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);animation:mo3 14s ease-in-out infinite alternate;}
+@keyframes mo1{from{transform:translate(0,0) scale(1);}to{transform:translate(60px,40px) scale(1.15);}}
+@keyframes mo2{from{transform:translate(0,0) scale(1);}to{transform:translate(-50px,30px) scale(1.2);}}
+@keyframes mo3{from{transform:translate(-50%,-50%) scale(1);}to{transform:translate(-45%,-55%) scale(1.1);}}
+
+/* ── HEADER ── */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  width:100%;
+  background:rgba(5,5,8,0.92);
+  backdrop-filter:blur(24px) saturate(180%);
+  border-bottom:1px solid var(--border);
+  padding:0.9rem 1.6rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.site-header::after{
+  content:'';position:absolute;bottom:0;left:10%;right:10%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0.5;
+}
+.header-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-weight:600;font-style:italic;
+  background:linear-gradient(135deg,var(--gold2) 0%,var(--gold) 50%,var(--gold3) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:0.04em;white-space:nowrap;
+  text-shadow:none;
+}
+.header-right{display:flex;align-items:center;gap:0.65rem;}
+.header-tg{
+  display:flex;align-items:center;gap:0.35rem;
+  background:linear-gradient(135deg,#229ED9,#1a7fc1);
+  border:none;border-radius:50px;color:#fff;
+  font-family:'Outfit',sans-serif;font-size:0.68rem;font-weight:700;
+  letter-spacing:0.1em;padding:0.42rem 1rem;
+  cursor:pointer;text-decoration:none;
+  transition:transform 0.2s,box-shadow 0.2s;
+  box-shadow:0 4px 20px rgba(34,158,217,0.3);
+}
+.header-tg:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(34,158,217,0.45);}
+.edit-btn{
+  display:flex;align-items:center;gap:0.35rem;
+  background:linear-gradient(135deg,var(--gold3),var(--gold));
+  border:none;border-radius:50px;color:var(--black);
+  font-family:'Outfit',sans-serif;font-size:0.68rem;font-weight:800;
+  letter-spacing:0.1em;padding:0.42rem 1rem;
+  cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;
+  box-shadow:0 4px 20px var(--glow-gold);
+}
+.edit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px var(--glow-bright);}
+
+/* ── EDIT PANEL ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:150;display:none;backdrop-filter:blur(4px);}
+.overlay.show{display:block;}
+.edit-panel{
+  position:fixed;top:0;right:0;
+  width:min(420px,100vw);height:100vh;
+  background:var(--panel);
+  border-left:1px solid var(--border);
+  z-index:200;
+  transform:translateX(100%);
+  transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  overflow-y:auto;padding:1.6rem 1.5rem 4rem;
+  display:flex;flex-direction:column;gap:0.9rem;
+}
+.edit-panel::-webkit-scrollbar{width:4px;}
+.edit-panel::-webkit-scrollbar-track{background:transparent;}
+.edit-panel::-webkit-scrollbar-thumb{background:var(--border-bright);border-radius:4px;}
+.edit-panel.open{transform:translateX(0);}
+
+.ptitle{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;font-weight:600;font-style:italic;
+  color:var(--gold2);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.pclose{background:none;border:none;color:var(--muted);font-size:1.3rem;cursor:pointer;transition:color 0.15s;}
+.pclose:hover{color:var(--gold);}
+
+.psec{
+  font-size:0.62rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold);padding:0.65rem 0 0.1rem;
+  border-top:1px solid var(--border);margin-top:0.1rem;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.psec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent);}
+
+.fg{display:flex;flex-direction:column;gap:0.28rem;}
+.fl{font-size:0.62rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);}
+.fi{
+  background:rgba(212,175,55,0.04);
+  border:1px solid var(--border);
+  border-radius:8px;padding:0.55rem 0.82rem;
+  font-family:'Outfit',sans-serif;font-size:0.88rem;color:var(--text);
+  outline:none;transition:border-color 0.2s,box-shadow 0.2s;width:100%;
+}
+.fi:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,0.1);}
+.fi::placeholder{color:rgba(242,240,232,0.2);}
+
+.photo-box{
+  border:1px dashed var(--border-bright);border-radius:10px;
+  padding:1.1rem;text-align:center;cursor:pointer;position:relative;
+  transition:border-color 0.2s,background 0.2s;
+  background:rgba(212,175,55,0.03);
+}
+.photo-box:hover{border-color:var(--gold2);background:rgba(212,175,55,0.07);}
+.photo-box input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.photo-box p{font-size:0.74rem;color:var(--muted);margin-top:0.3rem;}
+.pb-prev{width:58px;height:58px;border-radius:50%;object-fit:cover;margin:0 auto 0.4rem;display:none;border:2px solid var(--gold);}
+.pb-icon{font-size:1.6rem;display:block;margin-bottom:0.2rem;}
+
+.theme-row{display:flex;gap:0.5rem;flex-wrap:wrap;}
+.td{width:26px;height:26px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:transform 0.15s,border-color 0.15s;}
+.td:hover{transform:scale(1.2);}
+.td.active{border-color:var(--gold2);}
+.td.t1{background:linear-gradient(135deg,#d4af37,#f5d060);}
+.td.t2{background:linear-gradient(135deg,#e879f9,#a855f7);}
+.td.t3{background:linear-gradient(135deg,#34d399,#06b6d4);}
+.td.t4{background:linear-gradient(135deg,#f472b6,#fb923c);}
+.td.t5{background:linear-gradient(135deg,#60a5fa,#818cf8);}
+
+/* link/prod editor rows */
+#links-ed,#prod-ed{display:flex;flex-direction:column;gap:0.55rem;}
+.ler,.per{
+  background:rgba(212,175,55,0.04);
+  border:1px solid var(--border);border-radius:10px;
+  padding:0.7rem;display:flex;flex-direction:column;gap:0.3rem;
+  animation:si 0.2s ease;position:relative;
+}
+@keyframes si{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.let,.pet{display:flex;gap:0.4rem;align-items:center;}
+.epick{
+  background:rgba(212,175,55,0.08);border:1px solid var(--border);
+  border-radius:6px;padding:0.38rem;font-size:1rem;
+  color:var(--text);width:38px;text-align:center;
+  font-family:'Outfit',sans-serif;outline:none;flex-shrink:0;
+}
+.ldel,.pdel{
+  background:none;border:none;color:rgba(244,114,182,0.5);
+  font-size:0.9rem;cursor:pointer;transition:color 0.15s;
+}
+.ldel{margin-left:auto;}
+.pdel{position:absolute;top:0.45rem;right:0.45rem;}
+.ldel:hover,.pdel:hover{color:#f472b6;}
+.pmini{
+  width:46px;height:46px;border-radius:8px;
+  border:1px solid var(--border);flex-shrink:0;
+  background:rgba(212,175,55,0.06);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;cursor:pointer;position:relative;overflow:hidden;
+}
+.pmini input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.pmini img{width:100%;height:100%;object-fit:cover;display:none;position:absolute;inset:0;border-radius:8px;}
+.pfields{flex:1;display:flex;flex-direction:column;gap:0.28rem;}
+.pet{align-items:flex-start;}
+
+.add-btn{
+  width:100%;background:rgba(212,175,55,0.07);
+  border:1px dashed var(--gold3);
+  border-radius:10px;color:var(--gold);
+  padding:0.58rem;font-family:'Outfit',sans-serif;
+  font-size:0.84rem;font-weight:500;cursor:pointer;
+  transition:background 0.15s,border-color 0.15s;
+}
+.add-btn:hover{background:rgba(212,175,55,0.14);border-color:var(--gold);}
+.add-btn.blue{border-color:rgba(56,189,248,0.4);color:#38bdf8;background:rgba(56,189,248,0.05);}
+.add-btn.blue:hover{background:rgba(56,189,248,0.12);}
+
+.apply-btn{
+  width:100%;
+  background:linear-gradient(135deg,var(--gold3),var(--gold),var(--gold2));
+  border:none;border-radius:10px;color:var(--black);
+  padding:0.88rem;font-family:'Outfit',sans-serif;
+  font-size:0.9rem;font-weight:800;letter-spacing:0.08em;
+  cursor:pointer;transition:transform 0.15s,box-shadow 0.2s;
+  box-shadow:0 4px 24px var(--glow-gold);margin-top:0.3rem;
+}
+.apply-btn:hover{transform:translateY(-2px);box-shadow:0 10px 36px var(--glow-bright);}
+
+/* ── MAIN PAGE ── */
+.page{
+  position:relative;z-index:2;
+  width:100%;display:flex;flex-direction:column;align-items:center;
+  padding:3rem 1.3rem 6rem;max-width:520px;margin:0 auto;
+}
+
+/* profile */
+.profile-wrap{
+  display:flex;flex-direction:column;align-items:center;gap:1rem;
+  margin-bottom:2.5rem;animation:fadeUp 0.7s ease both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+.avatar-ring-outer{
+  padding:2px;border-radius:50%;
+  background:conic-gradient(var(--gold2),var(--gold),var(--gold3),var(--gold2));
+  animation:spin 8s linear infinite;
+  box-shadow:0 0 30px var(--glow-gold),0 0 60px rgba(212,175,55,0.12);
+}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.avatar-ring-inner{
+  padding:3px;border-radius:50%;
+  background:var(--black);
+}
+.avatar{width:100px;height:100px;border-radius:50%;object-fit:cover;display:block;background:var(--deep);}
+.av-ph{
+  width:100px;height:100px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(212,175,55,0.2),rgba(160,120,32,0.15));
+  display:flex;align-items:center;justify-content:center;font-size:2.5rem;
+}
+
+.profile-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:600;font-style:italic;text-align:center;
+  background:linear-gradient(135deg,var(--gold2) 0%,var(--gold) 50%,var(--gold3) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:0.04em;line-height:1.1;
+  filter:drop-shadow(0 0 20px rgba(212,175,55,0.3));
+}
+.profile-bio{
+  font-size:0.85rem;color:var(--muted);text-align:center;
+  max-width:260px;line-height:1.55;font-weight:300;
+  letter-spacing:0.03em;
+}
+
+/* decorative divider */
+.gold-divider{
+  width:100%;display:flex;align-items:center;gap:0.8rem;
+  margin:1.8rem 0 1.2rem;
+}
+.gd-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--border-bright),transparent);}
+.gd-label{
+  font-size:0.6rem;font-weight:700;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--gold);
+  white-space:nowrap;
+  font-family:'Outfit',sans-serif;
+}
+.gd-diamond{
+  width:6px;height:6px;background:var(--gold);
+  transform:rotate(45deg);flex-shrink:0;
+  box-shadow:0 0 6px var(--gold);
+}
+
+/* link cards */
+.links-list{width:100%;display:flex;flex-direction:column;gap:0.75rem;}
+.lcard{
+  display:flex;align-items:center;gap:1rem;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;padding:1rem 1.25rem;
+  text-decoration:none;color:var(--text);
+  transition:transform 0.25s,box-shadow 0.25s,border-color 0.25s,background 0.25s;
+  position:relative;overflow:hidden;
+  animation:fadeUp 0.5s ease both;
+}
+.lcard::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(212,175,55,0.12),rgba(245,208,96,0.06));
+  opacity:0;transition:opacity 0.25s;z-index:0;
+}
+.lcard::after{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--gold2),var(--gold3));
+  opacity:0;transition:opacity 0.25s;border-radius:14px 0 0 14px;
+}
+.lcard:hover{
+  transform:translateY(-3px) translateX(2px);
+  box-shadow:0 16px 48px rgba(212,175,55,0.15),0 4px 16px rgba(0,0,0,0.6);
+  border-color:var(--border-bright);
+}
+.lcard:hover::before{opacity:1;}
+.lcard:hover::after{opacity:1;}
+.lcard:active{transform:scale(0.98);}
+.lemoji{
+  font-size:1.2rem;flex-shrink:0;z-index:1;
+  width:40px;height:40px;
+  background:linear-gradient(135deg,rgba(212,175,55,0.15),rgba(212,175,55,0.05));
+  border:1px solid var(--border);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  transition:box-shadow 0.25s;
+}
+.lcard:hover .lemoji{box-shadow:0 0 16px rgba(212,175,55,0.25);}
+.ltext{z-index:1;flex:1;}
+.ltitle{font-family:'Outfit',sans-serif;font-size:0.9rem;font-weight:600;letter-spacing:0.02em;}
+.ldesc{font-size:0.74rem;color:var(--muted);margin-top:2px;font-weight:300;}
+.larrow{
+  z-index:1;color:var(--gold3);font-size:1.1rem;
+  font-weight:300;transition:transform 0.25s,color 0.25s;
+}
+.lcard:hover .larrow{transform:translateX(5px);color:var(--gold2);}
+
+/* telegram */
+.tg-card{
+  width:100%;display:flex;align-items:center;gap:1rem;
+  background:linear-gradient(135deg,rgba(34,158,217,0.1),rgba(26,127,193,0.06));
+  border:1px solid rgba(34,158,217,0.25);border-radius:16px;
+  padding:1.1rem 1.3rem;text-decoration:none;color:var(--text);
+  transition:transform 0.25s,box-shadow 0.25s,border-color 0.25s;
+  animation:fadeUp 0.5s ease both;position:relative;overflow:hidden;
+}
+.tg-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(34,158,217,0.12),transparent);
+  opacity:0;transition:opacity 0.25s;
+}
+.tg-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 16px 48px rgba(34,158,217,0.2),0 4px 16px rgba(0,0,0,0.6);
+  border-color:rgba(34,158,217,0.5);
+}
+.tg-card:hover::before{opacity:1;}
+.tg-icon{
+  width:48px;height:48px;border-radius:50%;
+  background:linear-gradient(135deg,#229ED9,#1a7fc1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;flex-shrink:0;
+  box-shadow:0 4px 20px rgba(34,158,217,0.35);
+}
+.tg-text{flex:1;z-index:1;}
+.tg-title{font-family:'Outfit',sans-serif;font-size:0.98rem;font-weight:700;}
+.tg-sub{font-size:0.74rem;color:var(--muted);margin-top:2px;font-weight:300;}
+.tg-join{
+  z-index:1;
+  background:linear-gradient(135deg,#229ED9,#1a7fc1);
+  border:none;border-radius:50px;color:#fff;
+  font-family:'Outfit',sans-serif;font-size:0.68rem;font-weight:700;
+  letter-spacing:0.1em;padding:0.4rem 0.9rem;pointer-events:none;
+  box-shadow:0 4px 14px rgba(34,158,217,0.4);
+}
+
+/* products grid */
+.pgrid{
+  width:100%;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(148px,1fr));
+  gap:1rem;
+}
+.pcard{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;
+  text-decoration:none;color:var(--text);
+  transition:transform 0.25s,box-shadow 0.25s,border-color 0.25s;
+  display:flex;flex-direction:column;
+  animation:fadeUp 0.5s ease both;
+  position:relative;
+}
+.pcard::before{
+  content:'';position:absolute;inset:0;z-index:0;
+  background:linear-gradient(160deg,rgba(212,175,55,0.08),transparent 60%);
+  opacity:0;transition:opacity 0.25s;
+}
+.pcard:hover{
+  transform:translateY(-5px) scale(1.02);
+  box-shadow:0 20px 50px rgba(212,175,55,0.15),0 6px 20px rgba(0,0,0,0.6);
+  border-color:var(--border-bright);
+}
+.pcard:hover::before{opacity:1;}
+.pimgw{
+  width:100%;aspect-ratio:1;
+  background:linear-gradient(135deg,rgba(212,175,55,0.08),rgba(160,120,32,0.05));
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.2rem;overflow:hidden;flex-shrink:0;position:relative;
+}
+.pimgw img{width:100%;height:100%;object-fit:cover;display:none;position:absolute;inset:0;}
+.pph{display:block;position:relative;z-index:1;}
+.pinfo{
+  padding:0.75rem 0.8rem 0;
+  display:flex;flex-direction:column;gap:0.3rem;flex:1;
+  position:relative;z-index:1;
+}
+.pname{font-family:'Outfit',sans-serif;font-size:0.82rem;font-weight:600;line-height:1.3;}
+.pprice{
+  font-size:0.92rem;font-weight:700;
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.pbuy{
+  display:flex;align-items:center;justify-content:center;gap:0.3rem;
+  font-size:0.68rem;color:var(--gold);
+  font-family:'Outfit',sans-serif;font-weight:700;letter-spacing:0.1em;
+  border-top:1px solid var(--border);
+  padding:0.5rem 0.8rem;
+  margin:0.4rem -0.8rem 0;
+  transition:background 0.2s,color 0.2s;
+  text-transform:uppercase;
+}
+.pcard:hover .pbuy{background:rgba(212,175,55,0.08);color:var(--gold2);}
+
+.empty{
+  text-align:center;color:var(--muted);font-size:0.84rem;
+  padding:1.8rem;border:1px dashed var(--border);
+  border-radius:14px;width:100%;font-weight:300;
+}
+
+/* ── DEAL CARDS (Amazon / Flipkart) ── */
+.deals-grid{
+  width:100%;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(148px,1fr));
+  gap:1rem;
+}
+.deal-card{
+  border-radius:16px;overflow:hidden;
+  text-decoration:none;color:var(--text);
+  display:flex;flex-direction:column;
+  transition:transform 0.25s,box-shadow 0.25s,border-color 0.25s;
+  animation:fadeUp 0.5s ease both;
+  position:relative;
+}
+.deal-card:hover{transform:translateY(-5px) scale(1.02);}
+.deal-card:active{transform:scale(0.97);}
+
+/* Amazon theme */
+.deal-card.amz{
+  background:linear-gradient(160deg,#1a1208,#111108);
+  border:1px solid rgba(255,153,0,0.25);
+}
+.deal-card.amz:hover{
+  box-shadow:0 20px 50px rgba(255,153,0,0.18),0 6px 20px rgba(0,0,0,0.7);
+  border-color:rgba(255,153,0,0.6);
+}
+.deal-card.amz .pbuy{color:#ff9900;border-top-color:rgba(255,153,0,0.2);}
+.deal-card.amz:hover .pbuy{background:rgba(255,153,0,0.08);color:#ffb340;}
+.deal-card.amz .pprice{background:linear-gradient(135deg,#ff9900,#ffb340);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.deal-card.amz .pimgw{background:linear-gradient(135deg,rgba(255,153,0,0.1),rgba(255,153,0,0.04));}
+
+/* Flipkart theme */
+.deal-card.fk{
+  background:linear-gradient(160deg,#08101a,#08111c);
+  border:1px solid rgba(40,116,240,0.25);
+}
+.deal-card.fk:hover{
+  box-shadow:0 20px 50px rgba(40,116,240,0.2),0 6px 20px rgba(0,0,0,0.7);
+  border-color:rgba(40,116,240,0.6);
+}
+.deal-card.fk .pbuy{color:#2874f0;border-top-color:rgba(40,116,240,0.2);}
+.deal-card.fk:hover .pbuy{background:rgba(40,116,240,0.1);color:#5a9ef5;}
+.deal-card.fk .pprice{background:linear-gradient(135deg,#2874f0,#5a9ef5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.deal-card.fk .pimgw{background:linear-gradient(135deg,rgba(40,116,240,0.1),rgba(40,116,240,0.04));}
+
+/* brand badge on deal card */
+.deal-badge{
+  position:absolute;top:8px;left:8px;z-index:2;
+  font-size:0.58rem;font-weight:800;letter-spacing:0.1em;
+  padding:2px 7px;border-radius:20px;text-transform:uppercase;
+}
+.amz .deal-badge{background:#ff9900;color:#000;}
+.fk .deal-badge{background:#2874f0;color:#fff;}
+
+/* discount badge */
+.deal-discount{
+  position:absolute;top:8px;right:8px;z-index:2;
+  font-size:0.6rem;font-weight:800;
+  padding:2px 7px;border-radius:20px;
+  background:rgba(255,80,80,0.9);color:#fff;
+  letter-spacing:0.05em;
+}
+
+/* deal edit rows */
+#amz-ed,#fk-ed{display:flex;flex-direction:column;gap:0.55rem;}
+.der{
+  background:rgba(255,153,0,0.04);
+  border:1px solid rgba(255,153,0,0.2);
+  border-radius:10px;padding:0.7rem;
+  display:flex;flex-direction:column;gap:0.3rem;
+  position:relative;animation:si 0.2s ease;
+}
+.der.fkr{background:rgba(40,116,240,0.04);border-color:rgba(40,116,240,0.2);}
+.amz-add{border-color:rgba(255,153,0,0.4)!important;color:#ff9900!important;background:rgba(255,153,0,0.05)!important;}
+.amz-add:hover{background:rgba(255,153,0,0.12)!important;}
+.fk-add{border-color:rgba(40,116,240,0.4)!important;color:#2874f0!important;background:rgba(40,116,240,0.05)!important;}
+.fk-add:hover{background:rgba(40,116,240,0.12)!important;}
+.deal-row-top{display:flex;gap:0.4rem;align-items:flex-start;}
+.deal-mini{
+  width:46px;height:46px;border-radius:8px;
+  border:1px solid rgba(255,255,255,0.1);flex-shrink:0;
+  background:rgba(255,255,255,0.04);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;cursor:pointer;position:relative;overflow:hidden;
+}
+.deal-mini input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.deal-mini img{width:100%;height:100%;object-fit:cover;display:none;position:absolute;inset:0;border-radius:8px;}
+
+/* footer */
+.page-footer{
+  margin-top:4rem;font-size:0.62rem;
+  color:rgba(212,175,55,0.25);
+  letter-spacing:0.2em;text-align:center;
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+}
+
+/* scrollbar main */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border-bright);border-radius:4px;}
+
+/* ── PASSWORD MODAL ── */
+.pwd-modal{
+  position:fixed;inset:0;z-index:300;
+  display:none;align-items:center;justify-content:center;
+  background:rgba(0,0,0,0.75);backdrop-filter:blur(8px);
+}
+.pwd-modal.show{display:flex;}
+.pwd-box{
+  background:var(--panel);
+  border:1px solid var(--border-bright);
+  border-radius:18px;
+  padding:2.2rem 2rem 1.8rem;
+  width:min(320px,90vw);
+  display:flex;flex-direction:column;align-items:center;gap:1.2rem;
+  box-shadow:0 0 60px rgba(212,175,55,0.15),0 20px 60px rgba(0,0,0,0.7);
+  animation:popIn 0.3s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes popIn{from{opacity:0;transform:scale(0.85);}to{opacity:1;transform:scale(1);}}
+.pwd-icon{font-size:2.2rem;filter:drop-shadow(0 0 12px rgba(212,175,55,0.5));}
+.pwd-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;font-weight:600;font-style:italic;
+  color:var(--gold2);text-align:center;
+}
+.pwd-sub{font-size:0.76rem;color:var(--muted);text-align:center;font-weight:300;}
+.pwd-input-wrap{width:100%;position:relative;}
+.pwd-input{
+  width:100%;
+  background:rgba(212,175,55,0.05);
+  border:1px solid var(--border-bright);
+  border-radius:10px;
+  padding:0.7rem 2.8rem 0.7rem 1rem;
+  font-family:'Outfit',sans-serif;font-size:1rem;
+  color:var(--text);outline:none;
+  letter-spacing:0.15em;
+  transition:border-color 0.2s,box-shadow 0.2s;
+  text-align:center;
+}
+.pwd-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,0.12);}
+.pwd-input::placeholder{color:rgba(242,240,232,0.2);letter-spacing:0.05em;}
+.pwd-toggle{
+  position:absolute;right:0.8rem;top:50%;transform:translateY(-50%);
+  background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem;
+  transition:color 0.15s;
+}
+.pwd-toggle:hover{color:var(--gold);}
+.pwd-err{
+  font-size:0.72rem;color:#f472b6;
+  display:none;text-align:center;
+  animation:shake 0.35s ease;
+}
+.pwd-err.show{display:block;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+.pwd-submit{
+  width:100%;
+  background:linear-gradient(135deg,var(--gold3),var(--gold),var(--gold2));
+  border:none;border-radius:10px;color:var(--black);
+  padding:0.78rem;font-family:'Outfit',sans-serif;
+  font-size:0.88rem;font-weight:800;letter-spacing:0.1em;
+  cursor:pointer;transition:transform 0.15s,box-shadow 0.2s;
+  box-shadow:0 4px 20px var(--glow-gold);
+}
+.pwd-submit:hover{transform:translateY(-2px);box-shadow:0 8px 30px var(--glow-bright);}
+.pwd-cancel{
+  background:none;border:none;color:var(--muted);
+  font-size:0.72rem;cursor:pointer;letter-spacing:0.08em;
+  font-family:'Outfit',sans-serif;transition:color 0.15s;
+}
+.pwd-cancel:hover{color:var(--text);}
+
+@media(max-width:380px){
+  .pgrid{grid-template-columns:repeat(2,1fr);}
+  .site-header{padding:0.75rem 0.9rem;}
+  .header-logo{font-size:1.1rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="mesh">
+  <div class="mesh-orb m1"></div>
+  <div class="mesh-orb m2"></div>
+  <div class="mesh-orb m3"></div>
+</div>
+
+<div class="overlay" id="overlay" onclick="closePanel()"></div>
+
+<!-- PASSWORD MODAL -->
+<div class="pwd-modal" id="pwd-modal">
+  <div class="pwd-box">
+    <div class="pwd-icon">🔐</div>
+    <div class="pwd-title">Admin Access</div>
+    <div class="pwd-sub">Edit karne ke liye password dalein</div>
+    <div class="pwd-input-wrap">
+      <input class="pwd-input" type="password" id="pwd-input" placeholder="Password..." onkeydown="if(event.key==='Enter')checkPwd()">
+      <button class="pwd-toggle" onclick="togglePwdVis()" id="pwd-eye">👁</button>
+    </div>
+    <div class="pwd-err" id="pwd-err">❌ Galat password! Dobara try karein.</div>
+    <button class="pwd-submit" onclick="checkPwd()">✦ Unlock Karein</button>
+    <button class="pwd-cancel" onclick="closePwdModal()">Wapas Jao</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-logo" id="header-name">Aapka Naam</div>
+  <div class="header-right">
+    <a class="header-tg" id="header-tg" href="https://t.me/" target="_blank">✈️ Telegram</a>
+    <button class="edit-btn" onclick="openPanel()">✦ EDIT</button>
+  </div>
+</header>
+
+<!-- EDIT PANEL -->
+<div class="edit-panel" id="edit-panel">
+  <div class="ptitle">
+    ✦ Customize
+    <button class="pclose" onclick="closePanel()">✕</button>
+  </div>
+
+  <div class="psec">👤 Profile</div>
+  <div class="fg">
+    <div class="fl">Profile Photo</div>
+    <div class="photo-box">
+      <input type="file" accept="image/*" onchange="handleProfilePhoto(event)">
+      <img class="pb-prev" id="pb-prev" alt="">
+      <span class="pb-icon" id="pb-icon">📸</span>
+      <p>Click karke photo upload karein</p>
+    </div>
+  </div>
+  <div class="fg"><div class="fl">Naam</div><input type="text" class="fi" id="p-name" placeholder="Aapka naam" value="Aapka Naam"></div>
+  <div class="fg"><div class="fl">Bio / Tagline</div><input type="text" class="fi" id="p-bio" placeholder="Chhoti si bio..." value="Creator • Blogger • Dreamer ✦"></div>
+  <div class="fg">
+    <div class="fl">Accent Color</div>
+    <div class="theme-row">
+      <div class="td t1 active" onclick="setTheme('212,175,55','245,208,96','160,120,32',this)" title="Gold"></div>
+      <div class="td t2" onclick="setTheme('232,121,249','168,85,247','120,40,200',this)" title="Purple"></div>
+      <div class="td t3" onclick="setTheme('52,211,153','6,182,212','20,150,100',this)" title="Emerald"></div>
+      <div class="td t4" onclick="setTheme('244,114,182','251,146,60','180,60,40',this)" title="Rose"></div>
+      <div class="td t5" onclick="setTheme('96,165,250','129,140,248','50,80,200',this)" title="Blue"></div>
+    </div>
+  </div>
+
+  <div class="psec">✈️ Telegram</div>
+  <div class="fg"><div class="fl">Channel / Group Naam</div><input type="text" class="fi" id="tg-name" placeholder="Mera Telegram Channel" value="Mera Telegram Channel"></div>
+  <div class="fg"><div class="fl">Telegram Link</div><input type="url" class="fi" id="tg-url" placeholder="https://t.me/yourchannel" value="https://t.me/"></div>
+  <div class="fg"><div class="fl">Description</div><input type="text" class="fi" id="tg-desc" placeholder="Channel ke baare mein..." value="Hamare channel ko join karein 🚀"></div>
+
+  <div class="psec">🔗 Links</div>
+  <div id="links-ed"></div>
+  <button class="add-btn" onclick="addLink()">＋ Link Add Karein</button>
+
+  <div class="psec">🛍️ Products</div>
+  <div id="prod-ed"></div>
+  <button class="add-btn blue" onclick="addProduct()">＋ Product Add Karein</button>
+
+  <div class="psec">🟠 Amazon Deals</div>
+  <div id="amz-ed"></div>
+  <button class="add-btn amz-add" onclick="addAmzDeal()">＋ Amazon Deal Add Karein</button>
+
+  <div class="psec">🔵 Flipkart Deals</div>
+  <div id="fk-ed"></div>
+  <button class="add-btn fk-add" onclick="addFkDeal()">＋ Flipkart Deal Add Karein</button>
+
+  <button class="apply-btn" onclick="applyChanges()">✦ Apply & Save</button>
+</div>
+
+<!-- MAIN PAGE -->
+<div class="page">
+
+  <div class="profile-wrap">
+    <div class="avatar-ring-outer">
+      <div class="avatar-ring-inner">
+        <div class="av-ph" id="av-ph">👑</div>
+        <img class="avatar" id="av-img" style="display:none" alt="Profile">
+      </div>
+    </div>
+    <div class="profile-name" id="main-name">Aapka Naam</div>
+    <div class="profile-bio" id="main-bio">Creator • Blogger • Dreamer ✦</div>
+  </div>
+
+  <!-- LINKS -->
+  <div class="gold-divider">
+    <div class="gd-line"></div>
+    <div class="gd-diamond"></div>
+    <div class="gd-label">Links</div>
+    <div class="gd-diamond"></div>
+    <div class="gd-line"></div>
+  </div>
+  <div class="links-list" id="links-list">
+    <div class="empty">✦ Edit karke links add karo</div>
+  </div>
+
+  <!-- TELEGRAM -->
+  <div class="gold-divider" style="margin-top:2.2rem">
+    <div class="gd-line"></div>
+    <div class="gd-diamond"></div>
+    <div class="gd-label">Telegram</div>
+    <div class="gd-diamond"></div>
+    <div class="gd-line"></div>
+  </div>
+  <div style="width:100%">
+    <a class="tg-card" id="tg-card" href="https://t.me/" target="_blank">
+      <div class="tg-icon">✈️</div>
+      <div class="tg-text">
+        <div class="tg-title" id="tg-main-name">Mera Telegram Channel</div>
+        <div class="tg-sub" id="tg-main-desc">Hamare channel ko join karein 🚀</div>
+      </div>
+      <div class="tg-join">JOIN</div>
+    </a>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="gold-divider" style="margin-top:2.2rem">
+    <div class="gd-line"></div>
+    <div class="gd-diamond"></div>
+    <div class="gd-label">Products</div>
+    <div class="gd-diamond"></div>
+    <div class="gd-line"></div>
+  </div>
+  <div class="pgrid" id="pgrid">
+    <div class="empty" style="grid-column:1/-1">✦ Edit karke products add karo</div>
+  </div>
+
+  <!-- AMAZON DEALS -->
+  <div class="gold-divider" style="margin-top:2.2rem">
+    <div class="gd-line"></div>
+    <div class="gd-diamond" style="background:#ff9900;box-shadow:0 0 6px #ff9900"></div>
+    <div class="gd-label" style="color:#ff9900">🟠 Amazon Deals</div>
+    <div class="gd-diamond" style="background:#ff9900;box-shadow:0 0 6px #ff9900"></div>
+    <div class="gd-line"></div>
+  </div>
+  <div class="deals-grid" id="amz-grid">
+    <div class="empty" style="grid-column:1/-1">🟠 Edit karke Amazon deals add karo</div>
+  </div>
+
+  <!-- FLIPKART DEALS -->
+  <div class="gold-divider" style="margin-top:2.2rem">
+    <div class="gd-line"></div>
+    <div class="gd-diamond" style="background:#2874f0;box-shadow:0 0 6px #2874f0"></div>
+    <div class="gd-label" style="color:#2874f0">🔵 Flipkart Deals</div>
+    <div class="gd-diamond" style="background:#2874f0;box-shadow:0 0 6px #2874f0"></div>
+    <div class="gd-line"></div>
+  </div>
+  <div class="deals-grid" id="fk-grid">
+    <div class="empty" style="grid-column:1/-1">🔵 Edit karke Flipkart deals add karo</div>
+  </div>
+
+  <div class="page-footer">Crafted with ♥</div>
+</div>
+
+<script>
+  // ── LOCALSTORAGE SAVE/LOAD ──
+  const LS = 'mylinks_data_v1';
+
+  function saveData(){
+    const data={
+      profile:{ name:document.getElementById('main-name').textContent, bio:document.getElementById('main-bio').textContent, photo:profilePhoto },
+      telegram:{ name:document.getElementById('tg-main-name').textContent, desc:document.getElementById('tg-main-desc').textContent, url:document.getElementById('tg-card').href },
+      links, prods, amzDeals, fkDeals,
+      prodPhotos, amzPhotos, fkPhotos,
+      lc, pc, ac, fc,
+    };
+    try{ localStorage.setItem(LS, JSON.stringify(data)); }catch(e){ console.warn('Save failed',e); }
+  }
+
+  function loadData(){
+    try{
+      const raw=localStorage.getItem(LS);
+      if(!raw) return false;
+      const d=JSON.parse(raw);
+      if(d.profile){
+        if(d.profile.name){ document.getElementById('main-name').textContent=d.profile.name; document.getElementById('header-name').textContent=d.profile.name; document.getElementById('p-name').value=d.profile.name; }
+        if(d.profile.bio){ document.getElementById('main-bio').textContent=d.profile.bio; document.getElementById('p-bio').value=d.profile.bio; }
+        if(d.profile.photo){ profilePhoto=d.profile.photo; document.getElementById('av-img').src=profilePhoto; document.getElementById('av-img').style.display='block'; document.getElementById('av-ph').style.display='none'; }
+      }
+      if(d.telegram){
+        if(d.telegram.name){ document.getElementById('tg-main-name').textContent=d.telegram.name; document.getElementById('tg-name').value=d.telegram.name; }
+        if(d.telegram.desc){ document.getElementById('tg-main-desc').textContent=d.telegram.desc; document.getElementById('tg-desc').value=d.telegram.desc; }
+        if(d.telegram.url){ document.getElementById('tg-card').href=d.telegram.url; document.getElementById('header-tg').href=d.telegram.url; document.getElementById('tg-url').value=d.telegram.url; }
+      }
+      if(d.links && d.links.length){ links=d.links; lc=d.lc||links.length; }
+      if(d.prods && d.prods.length){ prods=d.prods; pc=d.pc||prods.length; }
+      if(d.amzDeals && d.amzDeals.length){ amzDeals=d.amzDeals; ac=d.ac||amzDeals.length; }
+      if(d.fkDeals && d.fkDeals.length){ fkDeals=d.fkDeals; fc=d.fc||fkDeals.length; }
+      if(d.prodPhotos) Object.assign(prodPhotos,d.prodPhotos);
+      if(d.amzPhotos)  Object.assign(amzPhotos,d.amzPhotos);
+      if(d.fkPhotos)   Object.assign(fkPhotos,d.fkPhotos);
+      return true;
+    }catch(e){ console.warn('Load failed',e); return false; }
+  }
+
+  let profilePhoto=null;
+  const prodPhotos={}, amzPhotos={}, fkPhotos={};
+
+  let links=[
+    {id:1,emoji:'🌐',title:'Meri Website',desc:'Blog ya portfolio',url:'https://example.com'},
+    {id:2,emoji:'📸',title:'Instagram',desc:'Photos & reels',url:'https://instagram.com'},
+  ];
+  let prods=[
+    {id:1,name:'Product 1',price:'₹499',url:'https://example.com'},
+    {id:2,name:'Product 2',price:'₹999',url:'https://example.com'},
+  ];
+  let lc=2,pc=2;
+  let amzDeals=[
+    {id:1,name:'Fire TV Stick',price:'₹1,999',discount:'60% OFF',url:'https://amazon.in'},
+    {id:2,name:'boAt Earphones',price:'₹799',discount:'50% OFF',url:'https://amazon.in'},
+  ];
+  let fkDeals=[
+    {id:1,name:'Redmi Buds',price:'₹999',discount:'40% OFF',url:'https://flipkart.com'},
+    {id:2,name:'Noise Watch',price:'₹1,499',discount:'55% OFF',url:'https://flipkart.com'},
+  ];
+  let ac=2,fc=2;
+
+  // ── PASSWORD — yahan apna password change karein ──
+  const ADMIN_PASSWORD = 'admin123';
+
+  function openPanel(){
+    document.getElementById('pwd-modal').classList.add('show');
+    document.getElementById('pwd-input').value='';
+    document.getElementById('pwd-err').classList.remove('show');
+    setTimeout(()=>document.getElementById('pwd-input').focus(),120);
+  }
+  function closePwdModal(){
+    document.getElementById('pwd-modal').classList.remove('show');
+  }
+  function checkPwd(){
+    const val=document.getElementById('pwd-input').value;
+    const err=document.getElementById('pwd-err');
+    if(val===ADMIN_PASSWORD){
+      closePwdModal();
+      document.getElementById('edit-panel').classList.add('open');
+      document.getElementById('overlay').classList.add('show');
+    } else {
+      err.classList.add('show');
+      document.getElementById('pwd-input').value='';
+      document.getElementById('pwd-input').focus();
+      setTimeout(()=>err.classList.remove('show'),2500);
+    }
+  }
+  function togglePwdVis(){
+    const inp=document.getElementById('pwd-input');
+    const eye=document.getElementById('pwd-eye');
+    if(inp.type==='password'){inp.type='text';eye.textContent='🙈';}
+    else{inp.type='password';eye.textContent='👁';}
+  }
+  function closePanel(){document.getElementById('edit-panel').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
+
+  function handleProfilePhoto(e){
+    const f=e.target.files[0];if(!f)return;
+    const r=new FileReader();
+    r.onload=ev=>{
+      profilePhoto=ev.target.result;
+      const p=document.getElementById('pb-prev');
+      p.src=profilePhoto;p.style.display='block';
+      document.getElementById('pb-icon').style.display='none';
+    };r.readAsDataURL(f);
+  }
+
+  function setTheme(a,a2,a3,el){
+    document.querySelectorAll('.td').forEach(d=>d.classList.remove('active'));
+    el.classList.add('active');
+    document.documentElement.style.setProperty('--gold',`rgb(${a})`);
+    document.documentElement.style.setProperty('--gold2',`rgb(${a2})`);
+    document.documentElement.style.setProperty('--gold3',`rgb(${a3})`);
+    document.documentElement.style.setProperty('--glow-gold',`rgba(${a},0.22)`);
+    document.documentElement.style.setProperty('--glow-bright',`rgba(${a2},0.45)`);
+    document.documentElement.style.setProperty('--border',`rgba(${a},0.18)`);
+    document.documentElement.style.setProperty('--border-bright',`rgba(${a},0.55)`);
+  }
+
+  function renderLinks(){
+    const c=document.getElementById('links-ed');c.innerHTML='';
+    links.forEach(l=>{
+      const d=document.createElement('div');d.className='ler';
+      d.innerHTML=`
+        <div class="let">
+          <input class="epick" value="${l.emoji}" id="em-${l.id}" maxlength="2">
+          <input class="fi" style="flex:1" placeholder="Title" value="${l.title}" id="lt-${l.id}">
+          <button class="ldel" onclick="removeLink(${l.id})">🗑</button>
+        </div>
+        <input class="fi" placeholder="Description (optional)" value="${l.desc}" id="ld-${l.id}">
+        <input class="fi" placeholder="URL: https://..." value="${l.url}" id="lu-${l.id}">
+      `;c.appendChild(d);
+    });
+  }
+  function addLink(){lc++;links.push({id:lc,emoji:'🔗',title:'',desc:'',url:''});renderLinks();}
+  function removeLink(id){links=links.filter(l=>l.id!==id);renderLinks();}
+
+  function renderProds(){
+    const c=document.getElementById('prod-ed');c.innerHTML='';
+    prods.forEach(p=>{
+      const ph=prodPhotos[p.id];
+      const d=document.createElement('div');d.className='per';
+      d.innerHTML=`
+        <button class="pdel" onclick="removeProd(${p.id})">🗑</button>
+        <div class="pet">
+          <div class="pmini" title="Photo upload">
+            <input type="file" accept="image/*" onchange="handleProdPhoto(event,${p.id})">
+            <img id="ppi-${p.id}" ${ph?`src="${ph}" style="display:block"`:'style="display:none"'} alt="">
+            <span id="ppic-${p.id}" ${ph?'style="display:none"':''}>📦</span>
+          </div>
+          <div class="pfields">
+            <input class="fi" placeholder="Product naam" value="${p.name}" id="pn-${p.id}">
+            <input class="fi" placeholder="Price: ₹499" value="${p.price}" id="pp-${p.id}">
+          </div>
+        </div>
+        <input class="fi" placeholder="Product link: https://..." value="${p.url}" id="pu-${p.id}">
+      `;c.appendChild(d);
+    });
+  }
+  function addProduct(){pc++;prods.push({id:pc,name:'',price:'',url:''});renderProds();}
+  function removeProd(id){prods=prods.filter(p=>p.id!==id);delete prodPhotos[id];renderProds();}
+
+  // ── AMAZON ──
+  function renderAmzEd(){
+    const c=document.getElementById('amz-ed');c.innerHTML='';
+    amzDeals.forEach(d=>{
+      const ph=amzPhotos[d.id];
+      const el=document.createElement('div');el.className='der';
+      el.innerHTML=`
+        <button class="pdel" onclick="removeAmz(${d.id})">🗑</button>
+        <div class="deal-row-top">
+          <div class="deal-mini" title="Photo upload">
+            <input type="file" accept="image/*" onchange="handleDealPhoto(event,${d.id},'amz')">
+            <img id="amzpi-${d.id}" ${ph?`src="${ph}" style="display:block"`:'style="display:none"'} alt="">
+            <span id="amzpic-${d.id}" ${ph?'style="display:none"':''}>🟠</span>
+          </div>
+          <div class="pfields">
+            <input class="fi" placeholder="Product naam" value="${d.name}" id="an-${d.id}">
+            <input class="fi" placeholder="Price: ₹1,999" value="${d.price}" id="ap-${d.id}">
+          </div>
+        </div>
+        <input class="fi" placeholder="Discount: 60% OFF (optional)" value="${d.discount||''}" id="ad-${d.id}">
+        <input class="fi" placeholder="Amazon link: https://amzn.in/..." value="${d.url}" id="au-${d.id}">
+      `;c.appendChild(el);
+    });
+  }
+  function addAmzDeal(){ac++;amzDeals.push({id:ac,name:'',price:'',discount:'',url:''});renderAmzEd();}
+  function removeAmz(id){amzDeals=amzDeals.filter(d=>d.id!==id);delete amzPhotos[id];renderAmzEd();}
+
+  // ── FLIPKART ──
+  function renderFkEd(){
+    const c=document.getElementById('fk-ed');c.innerHTML='';
+    fkDeals.forEach(d=>{
+      const ph=fkPhotos[d.id];
+      const el=document.createElement('div');el.className='der fkr';
+      el.innerHTML=`
+        <button class="pdel" onclick="removeFk(${d.id})">🗑</button>
+        <div class="deal-row-top">
+          <div class="deal-mini" title="Photo upload">
+            <input type="file" accept="image/*" onchange="handleDealPhoto(event,${d.id},'fk')">
+            <img id="fkpi-${d.id}" ${ph?`src="${ph}" style="display:block"`:'style="display:none"'} alt="">
+            <span id="fkpic-${d.id}" ${ph?'style="display:none"':''}>🔵</span>
+          </div>
+          <div class="pfields">
+            <input class="fi" placeholder="Product naam" value="${d.name}" id="fn-${d.id}">
+            <input class="fi" placeholder="Price: ₹999" value="${d.price}" id="fp-${d.id}">
+          </div>
+        </div>
+        <input class="fi" placeholder="Discount: 40% OFF (optional)" value="${d.discount||''}" id="fd-${d.id}">
+        <input class="fi" placeholder="Flipkart link: https://flipkart.com/..." value="${d.url}" id="fu-${d.id}">
+      `;c.appendChild(el);
+    });
+  }
+  function addFkDeal(){fc++;fkDeals.push({id:fc,name:'',price:'',discount:'',url:''});renderFkEd();}
+  function removeFk(id){fkDeals=fkDeals.filter(d=>d.id!==id);delete fkPhotos[id];renderFkEd();}
+
+  function handleDealPhoto(e,id,type){
+    const f=e.target.files[0];if(!f)return;
+    const r=new FileReader();
+    r.onload=ev=>{
+      const store=type==='amz'?amzPhotos:fkPhotos;
+      store[id]=ev.target.result;
+      const prefix=type==='amz'?'amzp':'fkp';
+      const img=document.getElementById(`${prefix}i-${id}`);
+      const ic=document.getElementById(`${prefix}ic-${id}`);
+      if(img){img.src=ev.target.result;img.style.display='block';}
+      if(ic)ic.style.display='none';
+    };r.readAsDataURL(f);
+  }
+
+  function renderAmzGrid(){
+    const c=document.getElementById('amz-grid');
+    const v=amzDeals.filter(d=>d.name||d.url);
+    if(!v.length){c.innerHTML='<div class="empty" style="grid-column:1/-1">🟠 Edit karke Amazon deals add karo</div>';return;}
+    c.innerHTML='';
+    v.forEach((d,i)=>{
+      const ph=amzPhotos[d.id];
+      const a=document.createElement('a');
+      a.className='deal-card amz';a.href=d.url||'#';
+      a.target='_blank';a.rel='noopener';
+      a.style.animationDelay=`${i*0.08}s`;
+      a.innerHTML=`
+        <span class="deal-badge">Amazon</span>
+        ${d.discount?`<span class="deal-discount">${d.discount}</span>`:''}
+        <div class="pimgw">
+          <img ${ph?`src="${ph}" style="display:block"`:'style="display:none"'} alt="${d.name}">
+          <span class="pph" ${ph?'style="display:none"':''}>🛒</span>
+        </div>
+        <div class="pinfo">
+          <div class="pname">${d.name||'Deal'}</div>
+          ${d.price?`<div class="pprice">${d.price}</div>`:''}
+          <div class="pbuy">Buy on Amazon ›</div>
+        </div>`;
+      c.appendChild(a);
+    });
+  }
+
+  function renderFkGrid(){
+    const c=document.getElementById('fk-grid');
+    const v=fkDeals.filter(d=>d.name||d.url);
+    if(!v.length){c.innerHTML='<div class="empty" style="grid-column:1/-1">🔵 Edit karke Flipkart deals add karo</div>';return;}
+    c.innerHTML='';
+    v.forEach((d,i)=>{
+      const ph=fkPhotos[d.id];
+      const a=document.createElement('a');
+      a.className='deal-card fk';a.href=d.url||'#';
+      a.target='_blank';a.rel='noopener';
+      a.style.animationDelay=`${i*0.08}s`;
+      a.innerHTML=`
+        <span class="deal-badge">Flipkart</span>
+        ${d.discount?`<span class="deal-discount">${d.discount}</span>`:''}
+        <div class="pimgw">
+          <img ${ph?`src="${ph}" style="display:block"`:'style="display:none"'} alt="${d.name}">
+          <span class="pph" ${ph?'style="display:none"':''}>🛒</span>
+        </div>
+        <div class="pinfo">
+          <div class="pname">${d.name||'Deal'}</div>
+          ${d.price?`<div class="pprice">${d.price}</div>`:''}
+          <div class="pbuy">Buy on Flipkart ›</div>
+        </div>`;
+      c.appendChild(a);
+    });
+  }
+  function handleProdPhoto(e,id){
+    const f=e.target.files[0];if(!f)return;
+    const r=new FileReader();
+    r.onload=ev=>{
+      prodPhotos[id]=ev.target.result;
+      const img=document.getElementById(`ppi-${id}`);
+      const ic=document.getElementById(`ppic-${id}`);
+      if(img){img.src=ev.target.result;img.style.display='block';}
+      if(ic)ic.style.display='none';
+    };r.readAsDataURL(f);
+  }
+
+  function applyChanges(){
+    links=links.map(l=>({...l,
+      emoji:document.getElementById(`em-${l.id}`)?.value||l.emoji,
+      title:document.getElementById(`lt-${l.id}`)?.value||l.title,
+      desc:document.getElementById(`ld-${l.id}`)?.value||l.desc,
+      url:document.getElementById(`lu-${l.id}`)?.value||l.url,
+    }));
+    prods=prods.map(p=>({...p,
+      name:document.getElementById(`pn-${p.id}`)?.value||p.name,
+      price:document.getElementById(`pp-${p.id}`)?.value||p.price,
+      url:document.getElementById(`pu-${p.id}`)?.value||p.url,
+    }));
+
+    const name=document.getElementById('p-name').value.trim()||'Aapka Naam';
+    const bio=document.getElementById('p-bio').value.trim();
+    const tgName=document.getElementById('tg-name').value.trim()||'Mera Telegram Channel';
+    const tgUrl=document.getElementById('tg-url').value.trim()||'https://t.me/';
+    const tgDesc=document.getElementById('tg-desc').value.trim();
+
+    document.getElementById('header-name').textContent=name;
+    document.getElementById('main-name').textContent=name;
+    document.getElementById('main-bio').textContent=bio;
+    document.getElementById('header-tg').href=tgUrl;
+    document.getElementById('tg-card').href=tgUrl;
+    document.getElementById('tg-main-name').textContent=tgName;
+    document.getElementById('tg-main-desc').textContent=tgDesc;
+
+    if(profilePhoto){
+      document.getElementById('av-img').src=profilePhoto;
+      document.getElementById('av-img').style.display='block';
+      document.getElementById('av-ph').style.display='none';
+    }
+    renderMainLinks();renderMainProds();
+    // collect & render Amazon
+    amzDeals=amzDeals.map(d=>({...d,
+      name:document.getElementById(`an-${d.id}`)?.value||d.name,
+      price:document.getElementById(`ap-${d.id}`)?.value||d.price,
+      discount:document.getElementById(`ad-${d.id}`)?.value||d.discount,
+      url:document.getElementById(`au-${d.id}`)?.value||d.url,
+    }));
+    // collect & render Flipkart
+    fkDeals=fkDeals.map(d=>({...d,
+      name:document.getElementById(`fn-${d.id}`)?.value||d.name,
+      price:document.getElementById(`fp-${d.id}`)?.value||d.price,
+      discount:document.getElementById(`fd-${d.id}`)?.value||d.discount,
+      url:document.getElementById(`fu-${d.id}`)?.value||d.url,
+    }));
+    renderAmzGrid();renderFkGrid();
+    saveData();
+    closePanel();
+    // toast
+    showToast('✦ Saved! Data store ho gaya 🎉');
+  }
+
+  function renderMainLinks(){
+    const c=document.getElementById('links-list');
+    const v=links.filter(l=>l.url||l.title);
+    if(!v.length){c.innerHTML='<div class="empty">✦ Edit karke links add karo</div>';return;}
+    c.innerHTML='';
+    v.forEach((l,i)=>{
+      const a=document.createElement('a');
+      a.className='lcard';a.href=l.url||'#';
+      a.target=l.url?.startsWith('http')?'_blank':'_self';a.rel='noopener';
+      a.style.animationDelay=`${i*0.08}s`;
+      a.innerHTML=`
+        <div class="lemoji">${l.emoji||'✦'}</div>
+        <div class="ltext">
+          <div class="ltitle">${l.title||'Link'}</div>
+          ${l.desc?`<div class="ldesc">${l.desc}</div>`:''}
+        </div>
+        <div class="larrow">›</div>`;
+      c.appendChild(a);
+    });
+  }
+
+  function renderMainProds(){
+    const c=document.getElementById('pgrid');
+    const v=prods.filter(p=>p.name||p.url);
+    if(!v.length){c.innerHTML='<div class="empty" style="grid-column:1/-1">✦ Edit karke products add karo</div>';return;}
+    c.innerHTML='';
+    v.forEach((p,i)=>{
+      const ph=prodPhotos[p.id];
+      const a=document.createElement('a');
+      a.className='pcard';a.href=p.url||'#';
+      a.target=p.url?.startsWith('http')?'_blank':'_self';a.rel='noopener';
+      a.style.animationDelay=`${i*0.08}s`;
+      a.innerHTML=`
+        <div class="pimgw">
+          <img ${ph?`src="${ph}" style="display:block"`:'style="display:none"'} alt="${p.name}">
+          <span class="pph" ${ph?'style="display:none"':''}>📦</span>
+        </div>
+        <div class="pinfo">
+          <div class="pname">${p.name||'Product'}</div>
+          ${p.price?`<div class="pprice">${p.price}</div>`:''}
+          <div class="pbuy">Buy Now ›</div>
+        </div>`;
+      c.appendChild(a);
+    });
+  }
+
+  // ── TOAST ──
+  function showToast(msg){
+    let t=document.getElementById('toast');
+    if(!t){ t=document.createElement('div'); t.id='toast'; t.style.cssText='position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:linear-gradient(135deg,#1a1208,#111108);border:1px solid rgba(212,175,55,0.6);color:#f5d060;font-family:Outfit,sans-serif;font-size:0.82rem;font-weight:600;padding:0.7rem 1.4rem;border-radius:50px;z-index:999;opacity:0;transition:all 0.3s;letter-spacing:0.05em;box-shadow:0 8px 30px rgba(212,175,55,0.2);pointer-events:none;'; document.body.appendChild(t); }
+    t.textContent=msg; t.style.opacity='1'; t.style.transform='translateX(-50%) translateY(0)';
+    clearTimeout(t._t); t._t=setTimeout(()=>{ t.style.opacity='0'; t.style.transform='translateX(-50%) translateY(20px)'; },3000);
+  }
+
+  // ── INIT ──
+  loadData();
+  renderLinks();renderProds();renderMainLinks();renderMainProds();
+  renderAmzEd();renderFkEd();renderAmzGrid();renderFkGrid();
+</script>
+</body>
+</html>
